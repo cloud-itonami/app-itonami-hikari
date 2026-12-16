@@ -3,8 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GenerationRecord } from './GenerationRecord.js';
 import type { InstallAttestation } from './InstallAttestation.js';
-import type { ParcelEnergyAttestation } from './ParcelEnergyAttestation.js';
-import type { ConsumptionAuditRecord } from './ConsumptionAuditRecord.js';
 import type { SilenEnergyReview } from './SilenEnergyReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -21,22 +19,24 @@ import type {
 
 export namespace MicrogridNode {
   export type PropertyKeys =
-    | 'capacityKilowatts'
-    | 'commissionedTimestamp'
+    | 'canonicalTargetId'
+    | 'commissionedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'nodeName'
     | 'nodeType'
+    | 'ontologyVerificationState'
     | 'operational'
+    | 'ratedCapacityKw'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly attestingRecord: $SingleLinkAccessor<InstallAttestation>;
-    readonly auditingRecord: $SingleLinkAccessor<ConsumptionAuditRecord>;
-    readonly parcelAttestation: $SingleLinkAccessor<ParcelEnergyAttestation>;
     readonly producedRecords: GenerationRecord.ObjectSet;
     readonly reviewingRecord: $SingleLinkAccessor<SilenEnergyReview>;
   }
@@ -45,15 +45,15 @@ export namespace MicrogridNode {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityKilowatts'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityKilowatts: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommissionedTimestamp'
+     *   display name: 'CommissionedAt'
      */
-    readonly commissionedTimestamp: $PropType['timestamp'] | undefined;
+    readonly commissionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +87,39 @@ export namespace MicrogridNode {
     /**
      *   property status: active
      *
+     *   display name: 'NodeName'
+     */
+    readonly nodeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NodeType'
      */
     readonly nodeType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Operational'
      */
     readonly operational: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RatedCapacityKw'
+     */
+    readonly ratedCapacityKw: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -138,7 +162,7 @@ export interface MicrogridNode extends $ObjectTypeDefinition {
     strictProps: MicrogridNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MicrogridNode';
-    description: 'A node in the grid-edge microgrid topology, representing a storage battery, geothermal well, solar array, or wind turbine.';
+    description: 'A physical or logical node within the grid-edge microgrid topology, representing a connection point for generation, storage, or load.';
     displayName: 'Microgrid Node';
     icon: {
       type: 'blueprint';
@@ -147,15 +171,13 @@ export interface MicrogridNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestingRecord: $ObjectMetadata.Link<InstallAttestation, false>;
-      auditingRecord: $ObjectMetadata.Link<ConsumptionAuditRecord, false>;
-      parcelAttestation: $ObjectMetadata.Link<ParcelEnergyAttestation, false>;
       producedRecords: $ObjectMetadata.Link<GenerationRecord, true>;
       reviewingRecord: $ObjectMetadata.Link<SilenEnergyReview, false>;
     };
@@ -166,15 +188,15 @@ export interface MicrogridNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityKilowatts'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityKilowatts: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommissionedTimestamp'
+       *   display name: 'CommissionedAt'
        */
-      commissionedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      commissionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +230,39 @@ export interface MicrogridNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'NodeName'
+       */
+      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NodeType'
        */
       nodeType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Operational'
        */
       operational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RatedCapacityKw'
+       */
+      ratedCapacityKw: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

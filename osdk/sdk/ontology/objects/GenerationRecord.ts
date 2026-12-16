@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MicrogridNode } from './MicrogridNode.js';
+import type { ParcelEnergyAttestation } from './ParcelEnergyAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +20,42 @@ import type {
 
 export namespace GenerationRecord {
   export type PropertyKeys =
-    | 'cellId'
+    | 'canonicalTargetId'
+    | 'capacityKw'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generationTimestamp'
     | 'governanceStatus'
-    | 'kilowattHours'
+    | 'ontologyVerificationState'
+    | 'outputKwh'
+    | 'reportingWindowEnd'
+    | 'reportingWindowStart'
+    | 'repositoryAnchorId'
     | 'sourceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coveringAttestation: $SingleLinkAccessor<ParcelEnergyAttestation>;
     readonly producingNode: $SingleLinkAccessor<MicrogridNode>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityKw'
+     */
+    readonly capacityKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +83,39 @@ export namespace GenerationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GenerationTimestamp'
-     */
-    readonly generationTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KilowattHours'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kilowattHours: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutputKwh'
+     */
+    readonly outputKwh: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReportingWindowEnd'
+     */
+    readonly reportingWindowEnd: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReportingWindowStart'
+     */
+    readonly reportingWindowStart: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +164,7 @@ export interface GenerationRecord extends $ObjectTypeDefinition {
     strictProps: GenerationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GenerationRecord';
-    description: 'Immutable record of energy produced by a Hikari generation cell, tracking kilowatt-hours, source type, and timestamp.';
+    description: 'Immutable record of energy output from a renewable generation source, bound to a specific parcel and time window.';
     displayName: 'Generation Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +173,16 @@ export interface GenerationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coveringAttestation: $ObjectMetadata.Link<ParcelEnergyAttestation, false>;
       producingNode: $ObjectMetadata.Link<MicrogridNode, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +191,15 @@ export interface GenerationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityKw'
+       */
+      capacityKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +227,39 @@ export interface GenerationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenerationTimestamp'
-       */
-      generationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KilowattHours'
+       *   display name: 'OntologyVerificationState'
        */
-      kilowattHours: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutputKwh'
+       */
+      outputKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReportingWindowEnd'
+       */
+      reportingWindowEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReportingWindowStart'
+       */
+      reportingWindowStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

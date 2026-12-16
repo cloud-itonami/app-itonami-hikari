@@ -17,15 +17,18 @@ import type {
 
 export namespace SilenEnergyReview {
   export type PropertyKeys =
+    | 'approved'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fabLoadKilowatts'
+    | 'fabLoadAllocationKw'
     | 'governanceStatus'
-    | 'maturityLevel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewDate'
     | 'reviewerId'
-    | 'reviewTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,18 @@ export namespace SilenEnergyReview {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Approved'
+     */
+    readonly approved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,9 +76,9 @@ export namespace SilenEnergyReview {
     /**
      *   property status: active
      *
-     *   display name: 'FabLoadKilowatts'
+     *   display name: 'FabLoadAllocationKw'
      */
-    readonly fabLoadKilowatts: $PropType['double'] | undefined;
+    readonly fabLoadAllocationKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +88,27 @@ export namespace SilenEnergyReview {
     /**
      *   property status: active
      *
-     *   display name: 'MaturityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maturityLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewDate'
+     */
+    readonly reviewDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReviewerId'
      */
     readonly reviewerId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReviewTimestamp'
-     */
-    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface SilenEnergyReview extends $ObjectTypeDefinition {
     strictProps: SilenEnergyReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenEnergyReview';
-    description: 'Review record for silicon Wave 2 fab partial load allocation at R3 maturity.';
+    description: 'Review record for silicon Wave 2 fab partial load allocation under the Hikari energy distribution framework.';
     displayName: 'Silicon Energy Review';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface SilenEnergyReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       reviewedNodes: $ObjectMetadata.Link<MicrogridNode, true>;
@@ -151,6 +172,18 @@ export interface SilenEnergyReview extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Approved'
+       */
+      approved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,9 +211,9 @@ export interface SilenEnergyReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabLoadKilowatts'
+       *   display name: 'FabLoadAllocationKw'
        */
-      fabLoadKilowatts: $PropertyDef<'double', 'nullable', 'single'>;
+      fabLoadAllocationKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +223,27 @@ export interface SilenEnergyReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaturityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      maturityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewDate'
+       */
+      reviewDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReviewerId'
        */
       reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReviewTimestamp'
-       */
-      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

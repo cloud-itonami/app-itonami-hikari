@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordGenerationOutput {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellId: {
-      displayName: 'CellId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    capacityKw: {
+      displayName: 'CapacityKw';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,23 +47,41 @@ export namespace recordGenerationOutput {
       nullable: false;
       type: 'string';
     };
-    generationTimestamp: {
-      displayName: 'GenerationTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    kilowattHours: {
-      displayName: 'KilowattHours';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    outputKwh: {
+      displayName: 'OutputKwh';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    reportingWindowEnd: {
+      displayName: 'ReportingWindowEnd';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    reportingWindowStart: {
+      displayName: 'ReportingWindowStart';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sourceType: {
       displayName: 'SourceType';
@@ -80,10 +104,12 @@ export namespace recordGenerationOutput {
   };
 
   /**
-   * Create a new generation record capturing energy output from a microgrid node.
+   * Create a new generation record capturing energy output from a renewable source within a defined reporting window.
    */
   export interface Params {
-    readonly cellId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capacityKw: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,11 +119,17 @@ export namespace recordGenerationOutput {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly kilowattHours: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly outputKwh: ActionParam.PrimitiveType<'double'>;
+
+    readonly reportingWindowEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly reportingWindowStart?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceType: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace recordGenerationOutput {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new generation record capturing energy output from a microgrid node.
+     * Create a new generation record capturing energy output from a renewable source within a defined reporting window.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordGenerationOutput.Params,
@@ -124,20 +156,24 @@ export namespace recordGenerationOutput {
 }
 
 /**
- * Create a new generation record capturing energy output from a microgrid node.
+ * Create a new generation record capturing energy output from a renewable source within a defined reporting window.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [cellId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} capacityKw
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generationTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} kilowattHours
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} outputKwh
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reportingWindowEnd]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reportingWindowStart]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sourceType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace recordGenerationOutput {
 export interface recordGenerationOutput extends ActionDefinition<recordGenerationOutput.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordGenerationOutput';
-    description: 'Create a new generation record capturing energy output from a microgrid node.';
+    description: 'Create a new generation record capturing energy output from a renewable source within a defined reporting window.';
     displayName: 'Record Generation Output';
     modifiedEntities: {
       GenerationRecord: {

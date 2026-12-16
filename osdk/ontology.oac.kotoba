@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-hikari")
   (:iri-base "https://itonami.cloud/ns/hikari-energy-tier-b#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :hikari-energy-tier-b/GenerationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:hikari-energy-tier-b/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hikari-energy-tier-b/entityId)
-    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/sourceType :hikari-energy-tier-b/kilowattHours :hikari-energy-tier-b/generationTimestamp :hikari-energy-tier-b/cellId])
-    (:invariant "G4: No nuclear at any tier ever. G5: No fossil fuel at any tier ever. G8: No rare-earth permanent magnets (NdFeB ban).")
-    (:meaning "Immutable constitutional constraint enforced across all generation and installation records."))
-
-  (class :hikari-energy-tier-b/ConsumptionAuditRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:hikari-energy-tier-b/DomainGovernedArtifact])
-    (:primary-key :hikari-energy-tier-b/entityId)
-    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/adherentId :hikari-energy-tier-b/kilowattHoursConsumed :hikari-energy-tier-b/auditTimestamp :hikari-energy-tier-b/sustenanceTierMet])
-    (:invariant "Each adherent must receive at least 3 kWh/day of energy from the Hikari network.")
-    (:meaning "L2 Sustenance Tier enforcement gate ensuring minimum energy delivery."))
-
-  (class :hikari-energy-tier-b/InstallAttestation
-    (:extends [:kotoba/Resource])
-    (:implements [:hikari-energy-tier-b/DomainGovernedArtifact])
-    (:primary-key :hikari-energy-tier-b/entityId)
-    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/cellId :hikari-energy-tier-b/installerId :hikari-energy-tier-b/attestationTimestamp :hikari-energy-tier-b/noNuclearVerified :hikari-energy-tier-b/noFossilVerified :hikari-energy-tier-b/noRareEarthVerified])
-    (:invariant "Cells transition through import-time validation, commissioning, operational, and decommissioning states with no backward transitions except")
-    (:meaning "State machine governing lifecycle transitions of each generation cell (solar-pv, geothermal-micro, storage-battery, grid-edge)."))
-
-  (class :hikari-energy-tier-b/ParcelEnergyAttestation
-    (:extends [:kotoba/Resource])
-    (:implements [:hikari-energy-tier-b/DomainGovernedArtifact])
-    (:primary-key :hikari-energy-tier-b/entityId)
-    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/parcelId :hikari-energy-tier-b/capacityKilowatts :hikari-energy-tier-b/attestationTimestamp :hikari-energy-tier-b/geothermalWellCount :hikari-energy-tier-b/windTurbineCount])
-    (:invariant "All fleet assets must report operational status within a 15-minute heartbeat interval; stale nodes are flagged for review.")
-    (:meaning "Cross-cutting fleet coordination layer for distributed energy assets across the Hikari actor network."))
-
-  (class :hikari-energy-tier-b/SilenEnergyReview
-    (:extends [:kotoba/Resource])
-    (:implements [:hikari-energy-tier-b/DomainGovernedArtifact])
-    (:primary-key :hikari-energy-tier-b/entityId)
-    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/fabLoadKilowatts :hikari-energy-tier-b/reviewTimestamp :hikari-energy-tier-b/maturityLevel :hikari-energy-tier-b/reviewerId])
-    (:invariant "Panel tilt angles and well depths must satisfy kinematic constraints defined in the substrate method module.")
-    (:meaning "Physical substrate and panel installation kinematics model for solar PV and geothermal well placement."))
+    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/sourceType :hikari-energy-tier-b/outputKwh :hikari-energy-tier-b/capacityKw :hikari-energy-tier-b/reportingWindowStart :hikari-energy-tier-b/reportingWindowEnd])
+    (:invariant "No artifact may be created or transitioned to an active state if any invariant check (noNuclearVerified, noFossilVerified, noRareEarthVerifi")
+    (:meaning "Enforces immutable constitutional invariants (G4 no nuclear, G5 no fossil fuel, G8 no rare-earth magnets) across all generation and installa"))
 
   (class :hikari-energy-tier-b/MicrogridNode
     (:extends [:kotoba/Resource])
-    (:implements [:hikari-energy-tier-b/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hikari-energy-tier-b/entityId)
-    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/nodeType :hikari-energy-tier-b/capacityKilowatts :hikari-energy-tier-b/operational :hikari-energy-tier-b/commissionedTimestamp])
+    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/nodeName :hikari-energy-tier-b/nodeType :hikari-energy-tier-b/ratedCapacityKw :hikari-energy-tier-b/commissionedAt :hikari-energy-tier-b/operational])
+    (:invariant "ConsumptionAuditRecord.compliant must be true only when dailyConsumptionKwh >= sustenanceThresholdKwh.")
+    (:meaning "Validates that each adherent meets the L2 Sustenance Tier minimum of ≥3 kWh/day energy consumption."))
+
+  (class :hikari-energy-tier-b/ConsumptionAuditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikari-energy-tier-b/entityId)
+    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/adherentId :hikari-energy-tier-b/dailyConsumptionKwh :hikari-energy-tier-b/sustenanceThresholdKwh :hikari-energy-tier-b/auditDate :hikari-energy-tier-b/compliant])
+    (:invariant "A node with egressPermitted=false must not have any outgoing link to a node outside its designated microgrid boundary.")
+    (:meaning "Ensures microgrid node topology respects egress boundaries and capacity limits per Green-Cross ADR-2608130100."))
+
+  (class :hikari-energy-tier-b/InstallAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikari-energy-tier-b/entityId)
+    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/installationType :hikari-energy-tier-b/installedCapacityKw :hikari-energy-tier-b/attestedAt :hikari-energy-tier-b/noNuclearVerified :hikari-energy-tier-b/noFossilVerified :hikari-energy-tier-b/noRareEarthVerified])
+    (:invariant "Any action targeting an artifact with a non-null validationDigest must present a matching digest to proceed beyond VALIDATE_ONLY mode.")
+    (:meaning "Binds artifacts to their validation state via SHA-256 digest, enabling tamper-evident VALIDATE_ONLY to VALIDATE_AND_EXECUTE transitions."))
+
+  (class :hikari-energy-tier-b/ParcelEnergyAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikari-energy-tier-b/entityId)
+    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/parcelId :hikari-energy-tier-b/parcelAreaSqM :hikari-energy-tier-b/netGenerationKwh :hikari-energy-tier-b/netConsumptionKwh :hikari-energy-tier-b/attestedAt])
+    (:invariant "GenerationRecord.capacityKw must not exceed the constitutional ceiling for its sourceType.")
+    (:meaning "Enforces per-source capacity ceilings: solar PV unlimited, small wind ≤100 kW per turbine, geothermal micro ≤500 kW per well."))
+
+  (class :hikari-energy-tier-b/SilenEnergyReview
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikari-energy-tier-b/entityId)
+    (:required [:hikari-energy-tier-b/entityId :hikari-energy-tier-b/fabLoadAllocationKw :hikari-energy-tier-b/reviewDate :hikari-energy-tier-b/reviewerId :hikari-energy-tier-b/approved])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A node in the grid-edge microgrid topology, representing a storage battery, geothermal well, solar array, or wind turbine."))
+    (:meaning "Review record for silicon Wave 2 fab partial load allocation under the Hikari energy distribution framework."))
 
   (relation :hikari-energy-tier-b/producesGeneration
     (:from :hikari-energy-tier-b/MicrogridNode)
@@ -70,47 +78,59 @@
 
   (relation :hikari-energy-tier-b/coversParcel
     (:from :hikari-energy-tier-b/ParcelEnergyAttestation)
-    (:to :hikari-energy-tier-b/MicrogridNode)
+    (:to :hikari-energy-tier-b/GenerationRecord)
     (:foreign-key :hikari-energy-tier-b/entityId))
 
   (relation :hikari-energy-tier-b/auditsConsumption
     (:from :hikari-energy-tier-b/ConsumptionAuditRecord)
-    (:to :hikari-energy-tier-b/MicrogridNode)
+    (:to :hikari-energy-tier-b/ParcelEnergyAttestation)
     (:foreign-key :hikari-energy-tier-b/entityId))
 
-  (relation :hikari-energy-tier-b/reviewsFabLoad
+  (relation :hikari-energy-tier-b/reviewsSiliconLoad
     (:from :hikari-energy-tier-b/SilenEnergyReview)
     (:to :hikari-energy-tier-b/MicrogridNode)
     (:foreign-key :hikari-energy-tier-b/entityId))
+
+  (cross-relation :hikari-energy-tier-b/hikariEnergyTierBToRepositoryAnchor
+    (:from :hikari-energy-tier-b/GenerationRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hikari-energy-tier-b/repositoryAnchorId))
+
+  (cross-relation :hikari-energy-tier-b/hikariEnergyTierBToCanonicalParent
+    (:from :hikari-energy-tier-b/GenerationRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hikari-energy-tier-b/canonicalTargetId))
 
   (action :hikari-energy-tier-b/record-generation-output
     (:target :hikari-energy-tier-b/GenerationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new generation record capturing energy output from a microgrid node."))
-
-  (action :hikari-energy-tier-b/file-consumption-audit
-    (:target :hikari-energy-tier-b/ConsumptionAuditRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Log an energy consumption audit for an adherent or facility, checking L2 Sustenance Tier compliance."))
+    (:meaning "Create a new generation record capturing energy output from a renewable source within a defined reporting window."))
 
   (action :hikari-energy-tier-b/attest-installation
     (:target :hikari-energy-tier-b/InstallAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "File an installation attestation verifying constitutional invariants G4, G5, and G8 compliance."))
+    (:meaning "File a formal attestation that a renewable energy installation is complete and verified against constitutional invariants G4, G5, and G8."))
+
+  (action :hikari-energy-tier-b/file-consumption-audit
+    (:target :hikari-energy-tier-b/ConsumptionAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a daily energy consumption audit for an adherent, checking compliance against the L2 Sustenance Tier threshold."))
 
   (action :hikari-energy-tier-b/register-parcel-attestation
     (:target :hikari-energy-tier-b/ParcelEnergyAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a geographic parcel with its energy capacity and generation asset counts."))
+    (:meaning "Register a land parcel's net energy generation and consumption profile under the Hikari attestation framework."))
 
   (action :hikari-energy-tier-b/conduct-silen-review
     (:target :hikari-energy-tier-b/SilenEnergyReview)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a silicon Wave 2 fab partial load review at the current maturity level."))
+    (:meaning "Initiate and record a review of silicon Wave 2 fab partial load allocation against available Hikari generation capacity."))
 
 )
