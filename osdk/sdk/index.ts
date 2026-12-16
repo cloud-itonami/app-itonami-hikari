@@ -13,8 +13,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ConsumptionAuditRecord,
   GenerationRecord,
+  RepositoryAnchor,
   InstallAttestation,
   MicrogridNode,
+  SekaiShushuDomain,
   ParcelEnergyAttestation,
   SilenEnergyReview,
 } from './ontology/objects.js';

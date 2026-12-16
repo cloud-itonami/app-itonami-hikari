@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hikari under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,115 +128,24 @@ export const objGenerationRecord = defineObject({
   apiName: "GenerationRecord",
   displayName: "Generation Record",
   pluralDisplayName: "Generation Records",
-  description: "Immutable record of energy produced by a Hikari generation cell, tracking kilowatt-hours, source type, and timestamp.",
+  description: "Immutable record of energy output from a renewable generation source, bound to a specific parcel and time window.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     sourceType: str(),
-    kilowattHours: dbl(),
-    generationTimestamp: ts(),
-    cellId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objConsumptionAuditRecord = defineObject({
-  apiName: "ConsumptionAuditRecord",
-  displayName: "Consumption Audit Record",
-  pluralDisplayName: "Consumption Audit Records",
-  description: "Audit trail of energy consumed by adherents and infrastructure, enforcing L2 Sustenance Tier minimums.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    adherentId: str(),
-    kilowattHoursConsumed: dbl(),
-    auditTimestamp: ts(),
-    sustenanceTierMet: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objInstallAttestation = defineObject({
-  apiName: "InstallAttestation",
-  displayName: "Installation Attestation",
-  pluralDisplayName: "Installation Attestations",
-  description: "Attestation record verifying that a generation cell was installed according to constitutional invariants (G4, G5, G8).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    cellId: str(),
-    installerId: str(),
-    attestationTimestamp: ts(),
-    noNuclearVerified: bool(),
-    noFossilVerified: bool(),
-    noRareEarthVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objParcelEnergyAttestation = defineObject({
-  apiName: "ParcelEnergyAttestation",
-  displayName: "Parcel Energy Attestation",
-  pluralDisplayName: "Parcel Energy Attestations",
-  description: "Attestation linking a geographic parcel to its energy generation capacity and constitutional compliance.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    parcelId: str(),
-    capacityKilowatts: dbl(),
-    attestationTimestamp: ts(),
-    geothermalWellCount: int(),
-    windTurbineCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSilenEnergyReview = defineObject({
-  apiName: "SilenEnergyReview",
-  displayName: "Silicon Energy Review",
-  pluralDisplayName: "Silicon Energy Reviews",
-  description: "Review record for silicon Wave 2 fab partial load allocation at R3 maturity.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    fabLoadKilowatts: dbl(),
-    reviewTimestamp: ts(),
-    maturityLevel: str(),
-    reviewerId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    outputKwh: dbl(),
+    capacityKw: dbl(),
+    reportingWindowStart: ts(),
+    reportingWindowEnd: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,20 +155,132 @@ export const objMicrogridNode = defineObject({
   apiName: "MicrogridNode",
   displayName: "Microgrid Node",
   pluralDisplayName: "Microgrid Nodes",
-  description: "A node in the grid-edge microgrid topology, representing a storage battery, geothermal well, solar array, or wind turbine.",
+  description: "A physical or logical node within the grid-edge microgrid topology, representing a connection point for generation, storage, or load.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    nodeName: str(),
     nodeType: str(),
-    capacityKilowatts: dbl(),
+    ratedCapacityKw: dbl(),
+    commissionedAt: ts(),
     operational: bool(),
-    commissionedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objConsumptionAuditRecord = defineObject({
+  apiName: "ConsumptionAuditRecord",
+  displayName: "Consumption Audit Record",
+  pluralDisplayName: "Consumption Audit Records",
+  description: "Audit trail of energy consumption against the L2 Sustenance Tier threshold (≥3 kWh/day per adherent).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    adherentId: str(),
+    dailyConsumptionKwh: dbl(),
+    sustenanceThresholdKwh: dbl(),
+    auditDate: ts(),
+    compliant: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objInstallAttestation = defineObject({
+  apiName: "InstallAttestation",
+  displayName: "Installation Attestation",
+  pluralDisplayName: "Installation Attestations",
+  description: "Formal attestation that a renewable energy installation has been completed and verified against constitutional invariants.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    installationType: str(),
+    installedCapacityKw: dbl(),
+    attestedAt: ts(),
+    noNuclearVerified: bool(),
+    noFossilVerified: bool(),
+    noRareEarthVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objParcelEnergyAttestation = defineObject({
+  apiName: "ParcelEnergyAttestation",
+  displayName: "Parcel Energy Attestation",
+  pluralDisplayName: "Parcel Energy Attestations",
+  description: "Attestation binding a specific land parcel to its energy generation and consumption profile.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    parcelId: str(),
+    parcelAreaSqM: dbl(),
+    netGenerationKwh: dbl(),
+    netConsumptionKwh: dbl(),
+    attestedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSilenEnergyReview = defineObject({
+  apiName: "SilenEnergyReview",
+  displayName: "Silicon Energy Review",
+  pluralDisplayName: "Silicon Energy Reviews",
+  description: "Review record for silicon Wave 2 fab partial load allocation under the Hikari energy distribution framework.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    fabLoadAllocationKw: dbl(),
+    reviewDate: ts(),
+    reviewerId: str(),
+    approved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -272,18 +337,18 @@ export const linkCoversParcel = defineLink({
   one: {
     object: objParcelEnergyAttestation,
     metadata: {
-      apiName: "nodesOnParcel",
-      displayName: "nodesOnParcel",
-      pluralDisplayName: "nodesOnParcel",
+      apiName: "coveredRecords",
+      displayName: "coveredRecords",
+      pluralDisplayName: "coveredRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMicrogridNode,
+    object: objGenerationRecord,
     metadata: {
-      apiName: "parcelAttestation",
-      displayName: "parcelAttestation",
-      pluralDisplayName: "parcelAttestation",
+      apiName: "coveringAttestation",
+      displayName: "coveringAttestation",
+      pluralDisplayName: "coveringAttestation",
       visibility: "NORMAL",
     },
   },
@@ -295,14 +360,14 @@ export const linkAuditsConsumption = defineLink({
   one: {
     object: objConsumptionAuditRecord,
     metadata: {
-      apiName: "auditedNodes",
-      displayName: "auditedNodes",
-      pluralDisplayName: "auditedNodes",
+      apiName: "auditedAttestations",
+      displayName: "auditedAttestations",
+      pluralDisplayName: "auditedAttestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMicrogridNode,
+    object: objParcelEnergyAttestation,
     metadata: {
       apiName: "auditingRecord",
       displayName: "auditingRecord",
@@ -313,8 +378,8 @@ export const linkAuditsConsumption = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReviewsFabLoad = defineLink({
-  apiName: "reviewsFabLoad",
+export const linkReviewsSiliconLoad = defineLink({
+  apiName: "reviewsSiliconLoad",
   one: {
     object: objSilenEnergyReview,
     metadata: {
@@ -336,36 +401,63 @@ export const linkReviewsFabLoad = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hikariEnergyTierBToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hikariEnergyTierBGovernedRecords",
+      displayName: "hikariEnergyTierBGovernedRecords",
+      pluralDisplayName: "hikariEnergyTierBGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGenerationRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "hikariEnergyTierBToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hikariEnergyTierBDomainItems",
+      displayName: "hikariEnergyTierBDomainItems",
+      pluralDisplayName: "hikariEnergyTierBDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGenerationRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRecordGenerationOutput = defineCreateObjectAction({
   objectType: objGenerationRecord,
   apiName: "record-generation-output",
   displayName: "Record Generation Output",
-  description: "Create a new generation record capturing energy output from a microgrid node.",
+  description: "Create a new generation record capturing energy output from a renewable source within a defined reporting window.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sourceType: reqStr(),
-    kilowattHours: reqDbl(),
-    generationTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFileConsumptionAudit = defineCreateObjectAction({
-  objectType: objConsumptionAuditRecord,
-  apiName: "file-consumption-audit",
-  displayName: "File Consumption Audit",
-  description: "Log an energy consumption audit for an adherent or facility, checking L2 Sustenance Tier compliance.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    adherentId: reqStr(),
-    kilowattHoursConsumed: reqDbl(),
-    auditTimestamp: reqTs(),
+    outputKwh: reqDbl(),
+    capacityKw: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,13 +470,32 @@ export const actionAttestInstallation = defineCreateObjectAction({
   objectType: objInstallAttestation,
   apiName: "attest-installation",
   displayName: "Attest Installation",
-  description: "File an installation attestation verifying constitutional invariants G4, G5, and G8 compliance.",
+  description: "File a formal attestation that a renewable energy installation is complete and verified against constitutional invariants G4, G5, and G8.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    cellId: reqStr(),
-    installerId: reqStr(),
-    attestationTimestamp: reqTs(),
+    installationType: reqStr(),
+    installedCapacityKw: reqDbl(),
+    attestedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFileConsumptionAudit = defineCreateObjectAction({
+  objectType: objConsumptionAuditRecord,
+  apiName: "file-consumption-audit",
+  displayName: "File Consumption Audit",
+  description: "Record a daily energy consumption audit for an adherent, checking compliance against the L2 Sustenance Tier threshold.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    adherentId: reqStr(),
+    dailyConsumptionKwh: reqDbl(),
+    sustenanceThresholdKwh: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +508,13 @@ export const actionRegisterParcelAttestation = defineCreateObjectAction({
   objectType: objParcelEnergyAttestation,
   apiName: "register-parcel-attestation",
   displayName: "Register Parcel Attestation",
-  description: "Register a geographic parcel with its energy capacity and generation asset counts.",
+  description: "Register a land parcel's net energy generation and consumption profile under the Hikari attestation framework.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     parcelId: reqStr(),
-    capacityKilowatts: reqDbl(),
-    attestationTimestamp: reqTs(),
+    parcelAreaSqM: reqDbl(),
+    netGenerationKwh: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,13 +527,13 @@ export const actionConductSilenReview = defineCreateObjectAction({
   objectType: objSilenEnergyReview,
   apiName: "conduct-silen-review",
   displayName: "Conduct Silicon Energy Review",
-  description: "Record a silicon Wave 2 fab partial load review at the current maturity level.",
+  description: "Initiate and record a review of silicon Wave 2 fab partial load allocation against available Hikari generation capacity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    fabLoadKilowatts: reqDbl(),
-    reviewTimestamp: reqTs(),
-    maturityLevel: reqStr(),
+    fabLoadAllocationKw: reqDbl(),
+    reviewDate: reqTs(),
+    reviewerId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

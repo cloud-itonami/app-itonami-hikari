@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attestInstallation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationTimestamp: {
-      displayName: 'AttestationTimestamp';
+    attestedAt: {
+      displayName: 'AttestedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    cellId: {
-      displayName: 'CellId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,11 +53,17 @@ export namespace attestInstallation {
       nullable: false;
       type: 'string';
     };
-    installerId: {
-      displayName: 'InstallerId';
+    installationType: {
+      displayName: 'InstallationType';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    installedCapacityKw: {
+      displayName: 'InstalledCapacityKw';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     noFossilVerified: {
       displayName: 'NoFossilVerified';
@@ -77,6 +83,18 @@ export namespace attestInstallation {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -92,12 +110,12 @@ export namespace attestInstallation {
   };
 
   /**
-   * File an installation attestation verifying constitutional invariants G4, G5, and G8 compliance.
+   * File a formal attestation that a renewable energy installation is complete and verified against constitutional invariants G4, G5, and G8.
    */
   export interface Params {
-    readonly attestationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cellId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +127,19 @@ export namespace attestInstallation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly installerId: ActionParam.PrimitiveType<'string'>;
+    readonly installationType: ActionParam.PrimitiveType<'string'>;
+
+    readonly installedCapacityKw: ActionParam.PrimitiveType<'double'>;
 
     readonly noFossilVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly noNuclearVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly noRareEarthVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace attestInstallation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * File an installation attestation verifying constitutional invariants G4, G5, and G8 compliance.
+     * File a formal attestation that a renewable energy installation is complete and verified against constitutional invariants G4, G5, and G8.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestInstallation.Params,
@@ -140,30 +164,33 @@ export namespace attestInstallation {
 }
 
 /**
- * File an installation attestation verifying constitutional invariants G4, G5, and G8 compliance.
+ * File a formal attestation that a renewable energy installation is complete and verified against constitutional invariants G4, G5, and G8.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} attestationTimestamp
- * @param {ActionParam.PrimitiveType<"string">} cellId
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} installerId
+ * @param {ActionParam.PrimitiveType<"string">} installationType
+ * @param {ActionParam.PrimitiveType<"double">} installedCapacityKw
  * @param {ActionParam.PrimitiveType<"boolean">} [noFossilVerified]
  * @param {ActionParam.PrimitiveType<"boolean">} [noNuclearVerified]
  * @param {ActionParam.PrimitiveType<"boolean">} [noRareEarthVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface attestInstallation extends ActionDefinition<attestInstallation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestInstallation';
-    description: 'File an installation attestation verifying constitutional invariants G4, G5, and G8 compliance.';
+    description: 'File a formal attestation that a renewable energy installation is complete and verified against constitutional invariants G4, G5, and G8.';
     displayName: 'Attest Installation';
     modifiedEntities: {
       InstallAttestation: {

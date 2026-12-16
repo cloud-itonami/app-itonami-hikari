@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace conductSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approved: {
+      displayName: 'Approved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,8 +47,8 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    fabLoadKilowatts: {
-      displayName: 'FabLoadKilowatts';
+    fabLoadAllocationKw: {
+      displayName: 'FabLoadAllocationKw';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -47,23 +59,29 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    maturityLevel: {
-      displayName: 'MaturityLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reviewerId: {
-      displayName: 'ReviewerId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    reviewTimestamp: {
-      displayName: 'ReviewTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewDate: {
+      displayName: 'ReviewDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    reviewerId: {
+      displayName: 'ReviewerId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,13 @@ export namespace conductSilenReview {
   };
 
   /**
-   * Record a silicon Wave 2 fab partial load review at the current maturity level.
+   * Initiate and record a review of silicon Wave 2 fab partial load allocation against available Hikari generation capacity.
    */
   export interface Params {
+    readonly approved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +113,17 @@ export namespace conductSilenReview {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fabLoadKilowatts: ActionParam.PrimitiveType<'double'>;
+    readonly fabLoadAllocationKw: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly maturityLevel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewerId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly reviewDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace conductSilenReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a silicon Wave 2 fab partial load review at the current maturity level.
+     * Initiate and record a review of silicon Wave 2 fab partial load allocation against available Hikari generation capacity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductSilenReview.Params,
@@ -124,28 +148,31 @@ export namespace conductSilenReview {
 }
 
 /**
- * Record a silicon Wave 2 fab partial load review at the current maturity level.
+ * Initiate and record a review of silicon Wave 2 fab partial load allocation against available Hikari generation capacity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [approved]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} fabLoadKilowatts
+ * @param {ActionParam.PrimitiveType<"double">} fabLoadAllocationKw
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} maturityLevel
- * @param {ActionParam.PrimitiveType<"string">} [reviewerId]
- * @param {ActionParam.PrimitiveType<"timestamp">} reviewTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reviewDate
+ * @param {ActionParam.PrimitiveType<"string">} reviewerId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductSilenReview extends ActionDefinition<conductSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductSilenReview';
-    description: 'Record a silicon Wave 2 fab partial load review at the current maturity level.';
+    description: 'Initiate and record a review of silicon Wave 2 fab partial load allocation against available Hikari generation capacity.';
     displayName: 'Conduct Silicon Energy Review';
     modifiedEntities: {
       SilenEnergyReview: {

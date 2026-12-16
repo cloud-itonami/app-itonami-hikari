@@ -17,17 +17,35 @@ export namespace fileConsumptionAudit {
       nullable: false;
       type: 'string';
     };
-    auditTimestamp: {
-      displayName: 'AuditTimestamp';
+    auditDate: {
+      displayName: 'AuditDate';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    compliant: {
+      displayName: 'Compliant';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dailyConsumptionKwh: {
+      displayName: 'DailyConsumptionKwh';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,17 +71,23 @@ export namespace fileConsumptionAudit {
       nullable: false;
       type: 'string';
     };
-    kilowattHoursConsumed: {
-      displayName: 'KilowattHoursConsumed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sustenanceThresholdKwh: {
+      displayName: 'SustenanceThresholdKwh';
       multiplicity: false;
       nullable: false;
       type: 'double';
-    };
-    sustenanceTierMet: {
-      displayName: 'SustenanceTierMet';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,14 +104,20 @@ export namespace fileConsumptionAudit {
   };
 
   /**
-   * Log an energy consumption audit for an adherent or facility, checking L2 Sustenance Tier compliance.
+   * Record a daily energy consumption audit for an adherent, checking compliance against the L2 Sustenance Tier threshold.
    */
   export interface Params {
     readonly adherentId: ActionParam.PrimitiveType<'string'>;
 
-    readonly auditTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly auditDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compliant?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dailyConsumptionKwh: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +127,11 @@ export namespace fileConsumptionAudit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly kilowattHoursConsumed: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sustenanceTierMet?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sustenanceThresholdKwh: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace fileConsumptionAudit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log an energy consumption audit for an adherent or facility, checking L2 Sustenance Tier compliance.
+     * Record a daily energy consumption audit for an adherent, checking compliance against the L2 Sustenance Tier threshold.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fileConsumptionAudit.Params,
@@ -124,28 +156,32 @@ export namespace fileConsumptionAudit {
 }
 
 /**
- * Log an energy consumption audit for an adherent or facility, checking L2 Sustenance Tier compliance.
+ * Record a daily energy consumption audit for an adherent, checking compliance against the L2 Sustenance Tier threshold.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} adherentId
- * @param {ActionParam.PrimitiveType<"timestamp">} auditTimestamp
+ * @param {ActionParam.PrimitiveType<"timestamp">} [auditDate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [compliant]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} dailyConsumptionKwh
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} kilowattHoursConsumed
- * @param {ActionParam.PrimitiveType<"boolean">} [sustenanceTierMet]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} sustenanceThresholdKwh
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fileConsumptionAudit extends ActionDefinition<fileConsumptionAudit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fileConsumptionAudit';
-    description: 'Log an energy consumption audit for an adherent or facility, checking L2 Sustenance Tier compliance.';
+    description: 'Record a daily energy consumption audit for an adherent, checking compliance against the L2 Sustenance Tier threshold.';
     displayName: 'File Consumption Audit';
     modifiedEntities: {
       ConsumptionAuditRecord: {

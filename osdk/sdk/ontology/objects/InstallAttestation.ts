@@ -17,17 +17,20 @@ import type {
 
 export namespace InstallAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
-    | 'cellId'
+    | 'attestedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'installerId'
+    | 'installationType'
+    | 'installedCapacityKw'
     | 'noFossilVerified'
     | 'noNuclearVerified'
     | 'noRareEarthVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,15 +42,15 @@ export namespace InstallAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'AttestedAt'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly attestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +84,15 @@ export namespace InstallAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'InstallerId'
+     *   display name: 'InstallationType'
      */
-    readonly installerId: $PropType['string'] | undefined;
+    readonly installationType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InstalledCapacityKw'
+     */
+    readonly installedCapacityKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +111,18 @@ export namespace InstallAttestation {
      *   display name: 'NoRareEarthVerified'
      */
     readonly noRareEarthVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface InstallAttestation extends $ObjectTypeDefinition {
     strictProps: InstallAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InstallAttestation';
-    description: 'Attestation record verifying that a generation cell was installed according to constitutional invariants (G4, G5, G8).';
+    description: 'Formal attestation that a renewable energy installation has been completed and verified against constitutional invariants.';
     displayName: 'Installation Attestation';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface InstallAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestedNodes: $ObjectMetadata.Link<MicrogridNode, true>;
@@ -168,15 +189,15 @@ export interface InstallAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'AttestedAt'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +231,15 @@ export interface InstallAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstallerId'
+       *   display name: 'InstallationType'
        */
-      installerId: $PropertyDef<'string', 'nullable', 'single'>;
+      installationType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InstalledCapacityKw'
+       */
+      installedCapacityKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,6 +258,18 @@ export interface InstallAttestation extends $ObjectTypeDefinition {
        *   display name: 'NoRareEarthVerified'
        */
       noRareEarthVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

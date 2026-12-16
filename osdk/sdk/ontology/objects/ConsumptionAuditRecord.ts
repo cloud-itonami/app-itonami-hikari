@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MicrogridNode } from './MicrogridNode.js';
+import type { ParcelEnergyAttestation } from './ParcelEnergyAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +18,23 @@ import type {
 export namespace ConsumptionAuditRecord {
   export type PropertyKeys =
     | 'adherentId'
-    | 'auditTimestamp'
+    | 'auditDate'
+    | 'canonicalTargetId'
+    | 'compliant'
     | 'createdAt'
+    | 'dailyConsumptionKwh'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'kilowattHoursConsumed'
-    | 'sustenanceTierMet'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sustenanceThresholdKwh'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditedNodes: MicrogridNode.ObjectSet;
+    readonly auditedAttestations: ParcelEnergyAttestation.ObjectSet;
   }
 
   export interface Props {
@@ -43,15 +47,33 @@ export namespace ConsumptionAuditRecord {
     /**
      *   property status: active
      *
-     *   display name: 'AuditTimestamp'
+     *   display name: 'AuditDate'
      */
-    readonly auditTimestamp: $PropType['timestamp'] | undefined;
+    readonly auditDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Compliant'
+     */
+    readonly compliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DailyConsumptionKwh'
+     */
+    readonly dailyConsumptionKwh: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +101,21 @@ export namespace ConsumptionAuditRecord {
     /**
      *   property status: active
      *
-     *   display name: 'KilowattHoursConsumed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kilowattHoursConsumed: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SustenanceTierMet'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sustenanceTierMet: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SustenanceThresholdKwh'
+     */
+    readonly sustenanceThresholdKwh: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface ConsumptionAuditRecord extends $ObjectTypeDefinition {
     strictProps: ConsumptionAuditRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConsumptionAuditRecord';
-    description: 'Audit trail of energy consumed by adherents and infrastructure, enforcing L2 Sustenance Tier minimums.';
+    description: 'Audit trail of energy consumption against the L2 Sustenance Tier threshold (≥3 kWh/day per adherent).';
     displayName: 'Consumption Audit Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface ConsumptionAuditRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedNodes: $ObjectMetadata.Link<MicrogridNode, true>;
+      auditedAttestations: $ObjectMetadata.Link<ParcelEnergyAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,15 +188,33 @@ export interface ConsumptionAuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AuditTimestamp'
+       *   display name: 'AuditDate'
        */
-      auditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      auditDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Compliant'
+       */
+      compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DailyConsumptionKwh'
+       */
+      dailyConsumptionKwh: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +242,21 @@ export interface ConsumptionAuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KilowattHoursConsumed'
+       *   display name: 'OntologyVerificationState'
        */
-      kilowattHoursConsumed: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SustenanceTierMet'
+       *   display name: 'RepositoryAnchorId'
        */
-      sustenanceTierMet: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SustenanceThresholdKwh'
+       */
+      sustenanceThresholdKwh: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

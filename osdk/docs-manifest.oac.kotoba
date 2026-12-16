@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-hikari
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.hikarienergytierb.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-hikari")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5219)
+    (:md/sha256 "91a8f0ad2e14d90d80d4bd6b75a64663e77171a62f309c6a80dddfc1cb56b4f6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 3705)
+    (:md/sha256 "dc41d1e9e9e8fb0bde25be8d08e3b25d1a91ba81ee1d01e05147b4d0afe13350"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5814)
+    (:md/sha256 "ebb44e6fb518a3a31345cf60389fb0da0c76cf63ba16fbc6fc65dc15ad9d7d30"))
+
+)

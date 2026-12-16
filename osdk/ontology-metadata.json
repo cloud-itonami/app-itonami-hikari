@@ -2,7 +2,7 @@
   "actionTypes": {
     "attest-installation": {
       "apiName": "attest-installation",
-      "description": "File an installation attestation verifying constitutional invariants G4, G5, and G8 compliance.",
+      "description": "File a formal attestation that a renewable energy installation is complete and verified against constitutional invariants G4, G5, and G8.",
       "displayName": "Attest Installation",
       "operations": [
         {
@@ -11,22 +11,22 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
+        "attestedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestationTimestamp",
+          "displayName": "AttestedAt",
           "required": true,
           "typeClasses": []
         },
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,12 +118,21 @@
             }
           }
         },
-        "installerId": {
+        "installationType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InstallerId",
+          "displayName": "InstallationType",
+          "required": true,
+          "typeClasses": []
+        },
+        "installedCapacityKw": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "InstalledCapacityKw",
           "required": true,
           "typeClasses": []
         },
@@ -154,6 +163,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -178,7 +205,7 @@
     },
     "conduct-silen-review": {
       "apiName": "conduct-silen-review",
-      "description": "Record a silicon Wave 2 fab partial load review at the current maturity level.",
+      "description": "Initiate and record a review of silicon Wave 2 fab partial load allocation against available Hikari generation capacity.",
       "displayName": "Conduct Silicon Energy Review",
       "operations": [
         {
@@ -187,6 +214,24 @@
         }
       ],
       "parameters": {
+        "approved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Approved",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -241,12 +286,12 @@
             }
           }
         },
-        "fabLoadKilowatts": {
+        "fabLoadAllocationKw": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "FabLoadKilowatts",
+          "displayName": "FabLoadAllocationKw",
           "required": true,
           "typeClasses": []
         },
@@ -285,21 +330,30 @@
             }
           }
         },
-        "maturityLevel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MaturityLevel",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "reviewTimestamp": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewTimestamp",
+          "displayName": "ReviewDate",
           "required": true,
           "typeClasses": []
         },
@@ -309,7 +363,7 @@
           },
           "description": "",
           "displayName": "ReviewerId",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "file-consumption-audit": {
       "apiName": "file-consumption-audit",
-      "description": "Log an energy consumption audit for an adherent or facility, checking L2 Sustenance Tier compliance.",
+      "description": "Record a daily energy consumption audit for an adherent, checking compliance against the L2 Sustenance Tier threshold.",
       "displayName": "File Consumption Audit",
       "operations": [
         {
@@ -354,13 +408,31 @@
           "required": true,
           "typeClasses": []
         },
-        "auditTimestamp": {
+        "auditDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AuditTimestamp",
-          "required": true,
+          "displayName": "AuditDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Compliant",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -369,6 +441,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dailyConsumptionKwh": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DailyConsumptionKwh",
           "required": true,
           "typeClasses": []
         },
@@ -452,22 +533,31 @@
             }
           }
         },
-        "kilowattHoursConsumed": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sustenanceThresholdKwh": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "KilowattHoursConsumed",
+          "displayName": "SustenanceThresholdKwh",
           "required": true,
-          "typeClasses": []
-        },
-        "sustenanceTierMet": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SustenanceTierMet",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +584,7 @@
     },
     "record-generation-output": {
       "apiName": "record-generation-output",
-      "description": "Create a new generation record capturing energy output from a microgrid node.",
+      "description": "Create a new generation record capturing energy output from a renewable source within a defined reporting window.",
       "displayName": "Record Generation Output",
       "operations": [
         {
@@ -503,13 +593,22 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "capacityKw": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CapacityKw",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -566,15 +665,6 @@
             }
           }
         },
-        "generationTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GenerationTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -610,13 +700,49 @@
             }
           }
         },
-        "kilowattHours": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputKwh": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "KilowattHours",
+          "displayName": "OutputKwh",
           "required": true,
+          "typeClasses": []
+        },
+        "reportingWindowEnd": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportingWindowEnd",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportingWindowStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportingWindowStart",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceType": {
@@ -652,7 +778,7 @@
     },
     "register-parcel-attestation": {
       "apiName": "register-parcel-attestation",
-      "description": "Register a geographic parcel with its energy capacity and generation asset counts.",
+      "description": "Register a land parcel's net energy generation and consumption profile under the Hikari attestation framework.",
       "displayName": "Register Parcel Attestation",
       "operations": [
         {
@@ -661,22 +787,22 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
+        "attestedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestationTimestamp",
-          "required": true,
+          "displayName": "AttestedAt",
+          "required": false,
           "typeClasses": []
         },
-        "capacityKilowatts": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CapacityKilowatts",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -733,15 +859,6 @@
             }
           }
         },
-        "geothermalWellCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GeothermalWellCount",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -777,6 +894,42 @@
             }
           }
         },
+        "netConsumptionKwh": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "NetConsumptionKwh",
+          "required": false,
+          "typeClasses": []
+        },
+        "netGenerationKwh": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "NetGenerationKwh",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "parcelAreaSqM": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ParcelAreaSqM",
+          "required": true,
+          "typeClasses": []
+        },
         "parcelId": {
           "dataType": {
             "type": "string"
@@ -784,6 +937,15 @@
           "description": "",
           "displayName": "ParcelId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -803,15 +965,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "windTurbineCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WindTurbineCount",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-parcel-attestation",
@@ -820,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hikari under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConsumptionAuditRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,11 +1084,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "auditedNodes",
+          "apiName": "auditedAttestations",
           "cardinality": "MANY",
-          "displayName": "auditedNodes",
-          "linkTypeRid": "ri.ConsumptionAuditRecord.audits-consumption.MicrogridNode",
-          "objectTypeApiName": "MicrogridNode",
+          "displayName": "auditedAttestations",
+          "linkTypeRid": "ri.ConsumptionAuditRecord.audits-consumption.ParcelEnergyAttestation",
+          "objectTypeApiName": "ParcelEnergyAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -951,7 +1096,7 @@
         "aliases": [],
         "apiName": "ConsumptionAuditRecord",
         "datasources": [],
-        "description": "Audit trail of energy consumed by adherents and infrastructure, enforcing L2 Sustenance Tier minimums.",
+        "description": "Audit trail of energy consumption against the L2 Sustenance Tier threshold (≥3 kWh/day per adherent).",
         "displayName": "Consumption Audit Record",
         "icon": {
           "color": "#2D72D2",
@@ -973,12 +1118,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditTimestamp": {
+          "auditDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AuditTimestamp",
-            "rid": "ri.ConsumptionAuditRecord.auditTimestamp",
+            "displayName": "AuditDate",
+            "rid": "ri.ConsumptionAuditRecord.auditDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsumptionAuditRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Compliant",
+            "rid": "ri.ConsumptionAuditRecord.compliant",
             "status": {
               "type": "active"
             },
@@ -991,6 +1160,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ConsumptionAuditRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dailyConsumptionKwh": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DailyConsumptionKwh",
+            "rid": "ri.ConsumptionAuditRecord.dailyConsumptionKwh",
             "status": {
               "type": "active"
             },
@@ -1045,24 +1226,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kilowattHoursConsumed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "KilowattHoursConsumed",
-            "rid": "ri.ConsumptionAuditRecord.kilowattHoursConsumed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsumptionAuditRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sustenanceTierMet": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "SustenanceTierMet",
-            "rid": "ri.ConsumptionAuditRecord.sustenanceTierMet",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsumptionAuditRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sustenanceThresholdKwh": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SustenanceThresholdKwh",
+            "rid": "ri.ConsumptionAuditRecord.sustenanceThresholdKwh",
             "status": {
               "type": "active"
             },
@@ -1103,7 +1296,7 @@
     "GenerationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1119,13 +1312,40 @@
           "linkTypeRid": "ri.MicrogridNode.produces-generation.GenerationRecord",
           "objectTypeApiName": "MicrogridNode",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveringAttestation",
+          "cardinality": "ONE",
+          "displayName": "coveringAttestation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ParcelEnergyAttestation.covers-parcel.GenerationRecord",
+          "objectTypeApiName": "ParcelEnergyAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hikari-energy-tier-b-to-repository-anchor.GenerationRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hikari-energy-tier-b-to-canonical-parent.GenerationRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "GenerationRecord",
         "datasources": [],
-        "description": "Immutable record of energy produced by a Hikari generation cell, tracking kilowatt-hours, source type, and timestamp.",
+        "description": "Immutable record of energy output from a renewable generation source, bound to a specific parcel and time window.",
         "displayName": "Generation Record",
         "icon": {
           "color": "#2D72D2",
@@ -1135,12 +1355,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.GenerationRecord.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenerationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityKw": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CapacityKw",
+            "rid": "ri.GenerationRecord.capacityKw",
             "status": {
               "type": "active"
             },
@@ -1195,18 +1427,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GenerationTimestamp",
-            "rid": "ri.GenerationRecord.generationTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1219,12 +1439,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kilowattHours": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenerationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outputKwh": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "KilowattHours",
-            "rid": "ri.GenerationRecord.kilowattHours",
+            "displayName": "OutputKwh",
+            "rid": "ri.GenerationRecord.outputKwh",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportingWindowEnd": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportingWindowEnd",
+            "rid": "ri.GenerationRecord.reportingWindowEnd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportingWindowStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportingWindowStart",
+            "rid": "ri.GenerationRecord.reportingWindowStart",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenerationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1277,7 +1545,7 @@
     "InstallAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1298,7 +1566,7 @@
         "aliases": [],
         "apiName": "InstallAttestation",
         "datasources": [],
-        "description": "Attestation record verifying that a generation cell was installed according to constitutional invariants (G4, G5, G8).",
+        "description": "Formal attestation that a renewable energy installation has been completed and verified against constitutional invariants.",
         "displayName": "Installation Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1308,24 +1576,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "attestedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.InstallAttestation.attestationTimestamp",
+            "displayName": "AttestedAt",
+            "rid": "ri.InstallAttestation.attestedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.InstallAttestation.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InstallAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1392,12 +1660,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "installerId": {
+          "installationType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InstallerId",
-            "rid": "ri.InstallAttestation.installerId",
+            "displayName": "InstallationType",
+            "rid": "ri.InstallAttestation.installationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "installedCapacityKw": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "InstalledCapacityKw",
+            "rid": "ri.InstallAttestation.installedCapacityKw",
             "status": {
               "type": "active"
             },
@@ -1440,6 +1720,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InstallAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InstallAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1474,7 +1778,7 @@
     "MicrogridNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1500,29 +1804,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "parcelAttestation",
-          "cardinality": "ONE",
-          "displayName": "parcelAttestation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ParcelEnergyAttestation.covers-parcel.MicrogridNode",
-          "objectTypeApiName": "ParcelEnergyAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "auditingRecord",
-          "cardinality": "ONE",
-          "displayName": "auditingRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConsumptionAuditRecord.audits-consumption.MicrogridNode",
-          "objectTypeApiName": "ConsumptionAuditRecord",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "reviewingRecord",
           "cardinality": "ONE",
           "displayName": "reviewingRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SilenEnergyReview.reviews-fab-load.MicrogridNode",
+          "linkTypeRid": "ri.SilenEnergyReview.reviews-silicon-load.MicrogridNode",
           "objectTypeApiName": "SilenEnergyReview",
           "status": "ACTIVE"
         }
@@ -1531,7 +1817,7 @@
         "aliases": [],
         "apiName": "MicrogridNode",
         "datasources": [],
-        "description": "A node in the grid-edge microgrid topology, representing a storage battery, geothermal well, solar array, or wind turbine.",
+        "description": "A physical or logical node within the grid-edge microgrid topology, representing a connection point for generation, storage, or load.",
         "displayName": "Microgrid Node",
         "icon": {
           "color": "#2D72D2",
@@ -1541,24 +1827,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacityKilowatts": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CapacityKilowatts",
-            "rid": "ri.MicrogridNode.capacityKilowatts",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MicrogridNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "commissionedTimestamp": {
+          "commissionedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CommissionedTimestamp",
-            "rid": "ri.MicrogridNode.commissionedTimestamp",
+            "displayName": "CommissionedAt",
+            "rid": "ri.MicrogridNode.commissionedAt",
             "status": {
               "type": "active"
             },
@@ -1625,6 +1911,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "nodeName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeName",
+            "rid": "ri.MicrogridNode.nodeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "nodeType": {
             "dataType": {
               "type": "string"
@@ -1637,12 +1935,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MicrogridNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "operational": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "Operational",
             "rid": "ri.MicrogridNode.operational",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ratedCapacityKw": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RatedCapacityKw",
+            "rid": "ri.MicrogridNode.ratedCapacityKw",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MicrogridNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1683,7 +2017,7 @@
     "ParcelEnergyAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1692,11 +2026,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "nodesOnParcel",
+          "apiName": "coveredRecords",
           "cardinality": "MANY",
-          "displayName": "nodesOnParcel",
-          "linkTypeRid": "ri.ParcelEnergyAttestation.covers-parcel.MicrogridNode",
-          "objectTypeApiName": "MicrogridNode",
+          "displayName": "coveredRecords",
+          "linkTypeRid": "ri.ParcelEnergyAttestation.covers-parcel.GenerationRecord",
+          "objectTypeApiName": "GenerationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditingRecord",
+          "cardinality": "ONE",
+          "displayName": "auditingRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConsumptionAuditRecord.audits-consumption.ParcelEnergyAttestation",
+          "objectTypeApiName": "ConsumptionAuditRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1704,7 +2047,7 @@
         "aliases": [],
         "apiName": "ParcelEnergyAttestation",
         "datasources": [],
-        "description": "Attestation linking a geographic parcel to its energy generation capacity and constitutional compliance.",
+        "description": "Attestation binding a specific land parcel to its energy generation and consumption profile.",
         "displayName": "Parcel Energy Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1714,24 +2057,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "attestedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.ParcelEnergyAttestation.attestationTimestamp",
+            "displayName": "AttestedAt",
+            "rid": "ri.ParcelEnergyAttestation.attestedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "capacityKilowatts": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CapacityKilowatts",
-            "rid": "ri.ParcelEnergyAttestation.capacityKilowatts",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ParcelEnergyAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1786,18 +2129,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "geothermalWellCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GeothermalWellCount",
-            "rid": "ri.ParcelEnergyAttestation.geothermalWellCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1810,12 +2141,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "netConsumptionKwh": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "NetConsumptionKwh",
+            "rid": "ri.ParcelEnergyAttestation.netConsumptionKwh",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "netGenerationKwh": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "NetGenerationKwh",
+            "rid": "ri.ParcelEnergyAttestation.netGenerationKwh",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ParcelEnergyAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parcelAreaSqM": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ParcelAreaSqM",
+            "rid": "ri.ParcelEnergyAttestation.parcelAreaSqM",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "parcelId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ParcelId",
             "rid": "ri.ParcelEnergyAttestation.parcelId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ParcelEnergyAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1845,18 +2236,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "windTurbineCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WindTurbineCount",
-            "rid": "ri.ParcelEnergyAttestation.windTurbineCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ParcelEnergyAttestation",
@@ -1868,7 +2247,7 @@
     "SilenEnergyReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1880,7 +2259,7 @@
           "apiName": "reviewedNodes",
           "cardinality": "MANY",
           "displayName": "reviewedNodes",
-          "linkTypeRid": "ri.SilenEnergyReview.reviews-fab-load.MicrogridNode",
+          "linkTypeRid": "ri.SilenEnergyReview.reviews-silicon-load.MicrogridNode",
           "objectTypeApiName": "MicrogridNode",
           "status": "ACTIVE"
         }
@@ -1889,7 +2268,7 @@
         "aliases": [],
         "apiName": "SilenEnergyReview",
         "datasources": [],
-        "description": "Review record for silicon Wave 2 fab partial load allocation at R3 maturity.",
+        "description": "Review record for silicon Wave 2 fab partial load allocation under the Hikari energy distribution framework.",
         "displayName": "Silicon Energy Review",
         "icon": {
           "color": "#2D72D2",
@@ -1899,6 +2278,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Approved",
+            "rid": "ri.SilenEnergyReview.approved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenEnergyReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1947,12 +2350,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fabLoadKilowatts": {
+          "fabLoadAllocationKw": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "FabLoadKilowatts",
-            "rid": "ri.SilenEnergyReview.fabLoadKilowatts",
+            "displayName": "FabLoadAllocationKw",
+            "rid": "ri.SilenEnergyReview.fabLoadAllocationKw",
             "status": {
               "type": "active"
             },
@@ -1971,24 +2374,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maturityLevel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MaturityLevel",
-            "rid": "ri.SilenEnergyReview.maturityLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenEnergyReview.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewTimestamp": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenEnergyReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReviewTimestamp",
-            "rid": "ri.SilenEnergyReview.reviewTimestamp",
+            "displayName": "ReviewDate",
+            "rid": "ri.SilenEnergyReview.reviewDate",
             "status": {
               "type": "active"
             },
@@ -2037,54 +2452,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hikariEnergyTierBGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hikariEnergyTierBGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hikari-energy-tier-b-to-repository-anchor.GenerationRecord",
+          "objectTypeApiName": "GenerationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hikariEnergyTierBDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hikariEnergyTierBDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hikari-energy-tier-b-to-canonical-parent.GenerationRecord",
+          "objectTypeApiName": "GenerationRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHikari",
-    "description": "Distributed renewable energy ontology for the Hikari actor covering solar PV, geothermal micro, storage, grid-edge microgrid, and consumption audit across the L2 Sustenance Tier.",
+    "description": "Distributed renewable energy ontology for the Hikari actor covering solar PV, geothermal micro, storage, grid-edge microgrid, and consumption audit records under constitutional invariants G4 (no nucle",
     "displayName": "Hikari Energy Generation Tier-B Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hikari-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MicrogridNode } from './MicrogridNode.js';
+import type { GenerationRecord } from './GenerationRecord.js';
+import type { ConsumptionAuditRecord } from './ConsumptionAuditRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,40 @@ import type {
 
 export namespace ParcelEnergyAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
-    | 'capacityKilowatts'
+    | 'attestedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'geothermalWellCount'
     | 'governanceStatus'
+    | 'netConsumptionKwh'
+    | 'netGenerationKwh'
+    | 'ontologyVerificationState'
+    | 'parcelAreaSqM'
     | 'parcelId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'windTurbineCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly nodesOnParcel: MicrogridNode.ObjectSet;
+    readonly auditingRecord: $SingleLinkAccessor<ConsumptionAuditRecord>;
+    readonly coveredRecords: GenerationRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'AttestedAt'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly attestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapacityKilowatts'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityKilowatts: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +79,45 @@ export namespace ParcelEnergyAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'GeothermalWellCount'
-     */
-    readonly geothermalWellCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'NetConsumptionKwh'
+     */
+    readonly netConsumptionKwh: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'NetGenerationKwh'
+     */
+    readonly netGenerationKwh: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParcelAreaSqM'
+     */
+    readonly parcelAreaSqM: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ParcelId'
      */
     readonly parcelId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +130,6 @@ export namespace ParcelEnergyAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WindTurbineCount'
-     */
-    readonly windTurbineCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +160,7 @@ export interface ParcelEnergyAttestation extends $ObjectTypeDefinition {
     strictProps: ParcelEnergyAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ParcelEnergyAttestation';
-    description: 'Attestation linking a geographic parcel to its energy generation capacity and constitutional compliance.';
+    description: 'Attestation binding a specific land parcel to its energy generation and consumption profile.';
     displayName: 'Parcel Energy Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface ParcelEnergyAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      nodesOnParcel: $ObjectMetadata.Link<MicrogridNode, true>;
+      auditingRecord: $ObjectMetadata.Link<ConsumptionAuditRecord, false>;
+      coveredRecords: $ObjectMetadata.Link<GenerationRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +185,15 @@ export interface ParcelEnergyAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'AttestedAt'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapacityKilowatts'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityKilowatts: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +221,45 @@ export interface ParcelEnergyAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeothermalWellCount'
-       */
-      geothermalWellCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'NetConsumptionKwh'
+       */
+      netConsumptionKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'NetGenerationKwh'
+       */
+      netGenerationKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParcelAreaSqM'
+       */
+      parcelAreaSqM: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ParcelId'
        */
       parcelId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +272,6 @@ export interface ParcelEnergyAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WindTurbineCount'
-       */
-      windTurbineCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ParcelEnergyAttestation';
     status: 'ACTIVE';
